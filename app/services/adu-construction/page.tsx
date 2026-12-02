@@ -144,7 +144,11 @@ export default function AduConstructionPage() {
             {aduTypes.map((type, index) => {
               const Icon = typeIcons[index % typeIcons.length];
               return (
-                <div key={type.name} className="bg-white p-6 rounded-lg shadow-md text-center">
+                <Link
+                  key={type.name}
+                  href={type.href}
+                  className="block bg-white p-6 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+                >
                   <div className="flex justify-center mb-4">
                     <div
                       className="w-16 h-16 rounded-full flex items-center justify-center"
@@ -156,7 +160,8 @@ export default function AduConstructionPage() {
                   <h3 className="text-xl font-bold mb-1 text-gray-900">{type.name}</h3>
                   <p className="text-sm font-semibold text-gold-600 mb-3">{type.short}</p>
                   <p className="text-gray-600">{type.description}</p>
-                </div>
+                  <p className="mt-4 text-sm font-semibold text-gold-600">{type.linkLabel} →</p>
+                </Link>
               );
             })}
           </div>

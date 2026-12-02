@@ -13,6 +13,11 @@ export interface LocalGuide {
 
 export const costGuides: LocalGuide[] = [
   {
+    href: '/blog/basement-egress-window-legal-bedroom-seattle',
+    title: 'Basement Egress Windows',
+    blurb: 'A legal basement bedroom in Seattle or Bellevue: window size, ceiling height, which permit you need and cost per window.',
+  },
+  {
     href: '/blog/garage-to-adu-conversion-eastside',
     title: 'Garage to ADU Conversion',
     blurb: 'Converting a garage into a legal ADU in Bellevue, Kirkland and Redmond: permits, parking, code work and costs.',
@@ -72,7 +77,7 @@ export const costGuides: LocalGuide[] = [
 const GUIDES_BY_SERVICE: Record<string, string[]> = {
   'kitchen-remodel': ['/blog/kitchen-remodel-cost-seattle', '/blog/seattle-remodel-permits', '/blog/main-floor-remodel-cost-seattle', '/services/kitchen-remodel/shoreline'],
   'bathroom-remodel': ['/blog/bathroom-remodel-cost-seattle', '/blog/seattle-remodel-permits', '/blog/whole-house-renovation-cost-seattle', '/blog/main-floor-remodel-cost-seattle'],
-  'basement-finishing': ['/blog/basement-finishing-cost-seattle', '/blog/seattle-remodel-permits', '/services/basement-finishing/kirkland', '/blog/whole-house-renovation-cost-seattle'],
+  'basement-finishing': ['/blog/basement-egress-window-legal-bedroom-seattle', '/blog/basement-finishing-cost-seattle', '/blog/seattle-remodel-permits', '/services/basement-finishing/kirkland', '/blog/whole-house-renovation-cost-seattle'],
   'deck-installation': ['/blog/deck-cost-seattle', '/services/deck-installation/duvall', '/services/deck-installation/sumner'],
   'adu-construction': ['/blog/garage-to-adu-conversion-eastside', '/blog/adu-dadu-rules-cost-eastside', '/blog/seattle-adu-electrical-service', '/services/adu-construction/kirkland', '/blog/whole-house-renovation-cost-seattle'],
   'general-contracting': ['/blog/seattle-remodel-permits', '/blog/whole-house-renovation-cost-seattle', '/blog/main-floor-remodel-cost-seattle', '/blog/adu-dadu-rules-cost-eastside'],

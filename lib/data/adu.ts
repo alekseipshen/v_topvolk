@@ -155,6 +155,9 @@ export interface AduType {
   name: string;
   short: string;
   description: string;
+  /** Where the card leads: Clarity showed dead clicks on these cards (Nov 2026). */
+  href: string;
+  linkLabel: string;
 }
 
 export const aduTypes: AduType[] = [
@@ -163,24 +166,32 @@ export const aduTypes: AduType[] = [
     short: 'Backyard cottage',
     description:
       'A stand-alone unit in your backyard with its own entrance, kitchen and bathroom. Up to 1,000 sq ft in Seattle. The most private option and the strongest rental product.',
+    href: '#models',
+    linkLabel: 'See models and prices',
   },
   {
     name: 'Attached ADU (AADU)',
     short: 'Addition or basement',
     description:
       'A separate unit built onto your house or carved out of an existing basement or level. Shares a wall with the main home but has its own locking entrance and full kitchen.',
+    href: '/blog/adu-dadu-rules-cost-eastside',
+    linkLabel: 'ADU rules by city',
   },
   {
     name: 'Garage Conversion',
     short: 'Existing structure',
     description:
       'Turn a detached or attached garage into living space. Reuses the foundation, roof and electrical feed, so it is usually the fastest and lowest-cost route to a legal unit.',
+    href: '/blog/garage-to-adu-conversion-eastside',
+    linkLabel: 'Garage conversion guide',
   },
   {
     name: 'Basement ADU',
     short: 'Below-grade unit',
     description:
       'Finish and separate a basement into an independent apartment: egress windows, a separate entry, waterproofing, a kitchen and a bathroom. Ideal for older Seattle homes on sloped lots.',
+    href: '/blog/basement-egress-window-legal-bedroom-seattle',
+    linkLabel: 'Basement bedroom guide',
   },
 ];
 
