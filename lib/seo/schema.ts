@@ -36,24 +36,11 @@ export function generateOrganizationSchema() {
     telephone: PHONE_NUMBER,
     email: BUSINESS_EMAIL,
     foundingDate: `${FOUNDED_YEAR}`,
-    priceRange: '$$',
     description: 'Professional home renovation and construction services in the greater Seattle area. Kitchen remodels, bathroom renovations, deck installations, and general contracting.',
     address: postalAddressSchema(),
-    geo: { '@type': 'GeoCoordinates', ...GEO },
     hasCredential: licenseCredentialSchema(),
     sameAs: PROFILES.map((p) => p.url),
     areaServed: defaultAreaServed(),
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        // Mirrors the Google Business Profile exactly (Mon-Sat 09:00-17:00).
-        // GBP is the canonical source for NAP + hours: it is what searchers see,
-        // and any drift between it and the site is a NAP-consistency hit.
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        opens: '09:00',
-        closes: '17:00',
-      },
-    ],
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: GOOGLE_RATING.toString(),
