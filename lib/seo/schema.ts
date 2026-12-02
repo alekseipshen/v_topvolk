@@ -1,10 +1,17 @@
-import { PHONE_NUMBER, PHONE_DISPLAY, BUSINESS_NAME, BUSINESS_EMAIL, GOOGLE_RATING } from '@/lib/utils';
+import { PHONE_NUMBER, PHONE_DISPLAY, BUSINESS_NAME, BUSINESS_EMAIL, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '@/lib/utils';
+import {
+  SITE_URL,
+  GEO,
+  PROFILES,
+  AREA_SERVED_CITIES,
+  postalAddressSchema,
+  businessRef,
+  licenseCredentialSchema,
+} from '@/lib/data/business';
 import { reviews } from '@/lib/data/reviews';
 import { featuredServices } from '@/lib/data/services';
 import type { FaqItem } from '@/lib/data/faqs';
 
-const SITE_URL = 'https://www.topvolk.org';
-const REVIEW_COUNT = 32;
 const FOUNDED_YEAR = 2023;
 
 interface SchemaParams {
@@ -31,27 +38,11 @@ export function generateOrganizationSchema() {
     foundingDate: `${FOUNDED_YEAR}`,
     priceRange: '$$',
     description: 'Professional home renovation and construction services in the greater Seattle area. Kitchen remodels, bathroom renovations, deck installations, and general contracting.',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Seattle',
-      addressRegion: 'WA',
-      addressCountry: 'US',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: '47.6062',
-      longitude: '-122.3321',
-    },
-    areaServed: [
-      { '@type': 'City', name: 'Seattle' },
-      { '@type': 'City', name: 'Bellevue' },
-      { '@type': 'City', name: 'Tacoma' },
-      { '@type': 'City', name: 'Kirkland' },
-      { '@type': 'City', name: 'Redmond' },
-      { '@type': 'AdministrativeArea', name: 'King County' },
-      { '@type': 'AdministrativeArea', name: 'Snohomish County' },
-      { '@type': 'AdministrativeArea', name: 'Pierce County' },
-    ],
+    address: postalAddressSchema(),
+    geo: { '@type': 'GeoCoordinates', ...GEO },
+    hasCredential: licenseCredentialSchema(),
+    sameAs: PROFILES.map((p) => p.url),
+    areaServed: defaultAreaServed(),
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -66,7 +57,7 @@ export function generateOrganizationSchema() {
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: GOOGLE_RATING.toString(),
-      reviewCount: REVIEW_COUNT.toString(),
+      reviewCount: GOOGLE_REVIEW_COUNT.toString(),
       bestRating: '5',
       worstRating: '1',
     },
@@ -95,11 +86,9 @@ export function generateWebSiteSchema() {
  * LocalBusiness schema -- used on city pages and as secondary on service pages
  */
 export function generateLocalBusinessSchema(params: SchemaParams) {
-  const { city, service, county } = params;
-
   return {
     '@context': 'https://schema.org',
-    '@type': 'HomeAndConstructionBusiness',
+    '@type': 'GeneralContractor',
     '@id': `${SITE_URL}#business`,
     name: BUSINESS_NAME,
     description: generateBusinessDescription(params),
@@ -108,17 +97,10 @@ export function generateLocalBusinessSchema(params: SchemaParams) {
     email: BUSINESS_EMAIL,
     priceRange: '$$',
     image: `${SITE_URL}/logo.png`,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: city || 'Seattle',
-      addressRegion: 'WA',
-      addressCountry: 'US',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: '47.6062',
-      longitude: '-122.3321',
-    },
+    address: postalAddressSchema(),
+    geo: { '@type': 'GeoCoordinates', ...GEO },
+    hasCredential: licenseCredentialSchema(),
+    sameAs: PROFILES.map((p) => p.url),
     areaServed: generateAreaServed(params),
     openingHoursSpecification: [
       {
@@ -134,7 +116,7 @@ export function generateLocalBusinessSchema(params: SchemaParams) {
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: GOOGLE_RATING.toString(),
-      reviewCount: REVIEW_COUNT.toString(),
+      reviewCount: GOOGLE_REVIEW_COUNT.toString(),
       bestRating: '5',
       worstRating: '1',
     },
@@ -156,12 +138,7 @@ export function generateServiceSchema(params: SchemaParams) {
     serviceType: serviceName,
     name: serviceName,
     description: serviceDescription,
-    provider: {
-      '@type': 'HomeAndConstructionBusiness',
-      name: BUSINESS_NAME,
-      telephone: PHONE_NUMBER,
-      url: SITE_URL,
-    },
+    provider: businessRef(),
     areaServed: generateAreaServed(params),
     offers: {
       '@type': 'Offer',
@@ -240,11 +217,7 @@ export function generateReviewSchemas() {
   return reviews.map((r) => ({
     '@context': 'https://schema.org',
     '@type': 'Review',
-    itemReviewed: {
-      '@type': 'HomeAndConstructionBusiness',
-      '@id': `${SITE_URL}#business`,
-      name: BUSINESS_NAME,
-    },
+    itemReviewed: businessRef(),
     author: { '@type': 'Person', name: r.author },
     reviewRating: {
       '@type': 'Rating',
@@ -268,18 +241,8 @@ export function generateHomepageServiceSchemas() {
     serviceType: s.name,
     description: s.description,
     url: `${SITE_URL}/services/${s.slug}`,
-    provider: {
-      '@type': 'HomeAndConstructionBusiness',
-      '@id': `${SITE_URL}#business`,
-      name: BUSINESS_NAME,
-      telephone: PHONE_NUMBER,
-      url: SITE_URL,
-    },
-    areaServed: [
-      { '@type': 'City', name: 'Seattle' },
-      { '@type': 'City', name: 'Bellevue' },
-      { '@type': 'City', name: 'Tacoma' },
-    ],
+    provider: businessRef(),
+    areaServed: defaultAreaServed(),
   }));
 }
 
@@ -347,12 +310,11 @@ function generateAreaServed(params: SchemaParams): any {
       },
     };
   }
-  return [
-    { '@type': 'City', name: 'Seattle' },
-    { '@type': 'City', name: 'Bellevue' },
-    { '@type': 'City', name: 'Tacoma' },
-    { '@type': 'City', name: 'Kirkland' },
-  ];
+  return defaultAreaServed();
+}
+
+function defaultAreaServed() {
+  return AREA_SERVED_CITIES.map((name) => ({ '@type': 'City', name }));
 }
 
 function formatName(slug: string): string {

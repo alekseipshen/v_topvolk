@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { PHONE_DISPLAY, PHONE_NUMBER, BUSINESS_EMAIL, BUSINESS_NAME, BUSINESS_ADDRESS, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '@/lib/utils';
+import { LICENSE, PROFILES } from '@/lib/data/business';
 import { usePathname } from 'next/navigation';
 import { featuredServices, visibleServices } from '@/lib/data/services';
 import { seattleCounties, getAllCities } from '@/lib/data/seattle-counties';
@@ -55,6 +56,7 @@ export default function Footer() {
           <div>
             <h3 className="text-white text-xl font-bold mb-4">{BUSINESS_NAME}</h3>
             <p className="text-sm mb-2">Serving Seattle Area</p>
+            <address className="text-sm mb-2 not-italic">{BUSINESS_ADDRESS}</address>
             <p className="mb-2">
               <a 
                 href={`tel:${PHONE_NUMBER}`} 
@@ -78,7 +80,27 @@ export default function Footer() {
             </p>
             <p className="text-sm mt-4">Free Estimates</p>
             <p className="text-sm">Licensed & Insured</p>
+            <p className="text-sm">
+              WA License{' '}
+              <a href={LICENSE.verifyUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition underline">
+                {LICENSE.number}
+              </a>
+            </p>
             <p className="text-sm">{GOOGLE_RATING}★ Rating ({GOOGLE_REVIEW_COUNT} reviews)</p>
+            <ul className="flex flex-wrap gap-x-4 mt-3">
+              {PROFILES.map((profile) => (
+                <li key={profile.name}>
+                  <a
+                    href={profile.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block py-2 text-sm hover:text-white transition underline"
+                  >
+                    {profile.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Services */}

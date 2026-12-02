@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
+import googleReviews from './data/google-reviews.json';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -20,9 +21,9 @@ export const PHONE_NUMBER = '+12065911096';
 export const PHONE_DISPLAY = '(206) 591-1096';
 export const BUSINESS_EMAIL = 'info@topvolk.org';
 export const BUSINESS_NAME = 'TopVolk Construction LLC';
-export const BUSINESS_ADDRESS = '';
-export const GOOGLE_RATING = 4.9;
-export const GOOGLE_REVIEW_COUNT = '30+';
+export const BUSINESS_ADDRESS = '204 111th Ave NE, Bellevue, WA 98004';
+export const GOOGLE_RATING: number = googleReviews.rating;
+export const GOOGLE_REVIEW_COUNT: number = googleReviews.count;
 export const GOOGLE_BUSINESS_PROFILE_URL = 'https://share.google/GCqeuaL4bJXcZpNR5';
 // Direct Google reviews page for TopVolk Construction LLC (placeid resolved from
 // the GBP entity). Opens the reviews list, not a plain Google search for the company.
