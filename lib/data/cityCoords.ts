@@ -130,6 +130,19 @@ export const cityCoords: Record<string, CityPoint> = {
   'woodinville': { lat: 47.757695, lng: -122.146791 },
   'yarrow-point': { lat: 47.644576, lng: -122.219994 },
   'yelm': { lat: 46.942608, lng: -122.643159 },
+  // Spokane County (added 2026-12-07). Same Gazetteer file; Otis Orchards is the
+  // "Otis Orchards-East Farms" CDP. Newman Lake is not a Census place, its point
+  // is the OpenStreetMap hamlet node.
+  'airway-heights': { lat: 47.645943, lng: -117.579197 },
+  'cheney': { lat: 47.49113, lng: -117.581546 },
+  'deer-park': { lat: 47.964205, lng: -117.439788 },
+  'liberty-lake': { lat: 47.668451, lng: -117.104201 },
+  'mead': { lat: 47.779527, lng: -117.349944 },
+  'medical-lake': { lat: 47.571039, lng: -117.68945 },
+  'newman-lake': { lat: 47.724159, lng: -117.068924 },
+  'otis-orchards': { lat: 47.704932, lng: -117.08515 },
+  'spokane': { lat: 47.666935, lng: -117.433322 },
+  'spokane-valley': { lat: 47.663353, lng: -117.23278 },
 };
 
 /** Great-circle distance in miles between two points. */

@@ -49,11 +49,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description =
     `${lead} in ${city.name}, WA. Licensed and insured general contractor, ` +
     `free estimates. Call ${PHONE_DISPLAY}.`;
+  const metroShort = getCountiesForCity(city.name)[0]?.metro ?? 'Seattle area';
 
   return {
     title,
     description,
-    keywords: `${lead.toLowerCase()} ${city.name}, remodeling contractor ${city.name}, home remodeling ${city.name}, Seattle area contractor`,
+    keywords: `${lead.toLowerCase()} ${city.name}, remodeling contractor ${city.name}, home remodeling ${city.name}, ${metroShort} contractor`,
     alternates: {
       canonical: `${SITE_URL}/cities/${city.slug}`,
     },
@@ -108,7 +109,9 @@ export default async function CityPage({ params }: PageProps) {
     : [];
 
   const primaryCounty = cityCounties[0]?.name;
-  const localArea = countyNames || 'Western & Central Washington';
+  const localArea = countyNames || 'Washington';
+  // Counties outside Puget Sound name their own metro (Spokane County -> "Spokane area").
+  const metroArea = cityCounties[0]?.metro ?? 'Seattle metro area';
 
   // Query-targeted service depth for this city. Only VISIBLE services are
   // listed here — Home Additions, Electrical, Plumbing, Foundation Repair and
@@ -173,7 +176,7 @@ export default async function CityPage({ params }: PageProps) {
     },
     {
       question: `Which areas near ${city.name} do you serve?`,
-      answer: `Along with ${city.name}, we serve ${nearbyCities.slice(0, 4).map(c => c.name).join(', ') || localArea} and the wider Seattle metro area.`,
+      answer: `Along with ${city.name}, we serve ${nearbyCities.slice(0, 4).map(c => c.name).join(', ') || localArea} and the wider ${metroArea}.`,
     },
   ];
 
@@ -252,7 +255,8 @@ export default async function CityPage({ params }: PageProps) {
       </section>
 
       {/* Reviews */}
-      <Reviews title={`What Our ${city.name} Customers Say`} />
+      {/* Reviews come from Puget Sound projects, so far-metro pages do not label them local. */}
+      <Reviews title={cityCounties[0]?.metro ? 'What Our Customers Say' : `What Our ${city.name} Customers Say`} />
 
       {/* SEO Content */}
       <section className="py-12 bg-white">

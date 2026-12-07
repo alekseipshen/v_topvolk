@@ -1,4 +1,4 @@
-// Service Areas (Western & Central Washington)
+// Service Areas (Western, Central & Eastern Washington)
 export const counties = [
   { slug: 'king-county', name: 'King County' },
   { slug: 'snohomish-county', name: 'Snohomish County' },
@@ -18,4 +18,5 @@ export const counties = [
   { slug: 'chelan-county', name: 'Chelan County' },
   { slug: 'douglas-county', name: 'Douglas County' },
   { slug: 'kittitas-county', name: 'Kittitas County' },
+  { slug: 'spokane-county', name: 'Spokane County' },
 ];

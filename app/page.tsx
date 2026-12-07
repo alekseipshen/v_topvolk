@@ -263,7 +263,7 @@ export default function HomePage() {
               Service Areas Across Washington
             </h2>
             <p className="text-xl text-gray-600">
-              Serving {seattleCounties.length} counties with {seattleCounties.reduce((sum, c) => sum + (c.totalCities || 0), 0)} cities across Western &amp; Central Washington
+              Serving {seattleCounties.length} counties with {seattleCounties.reduce((sum, c) => sum + (c.totalCities || 0), 0)} cities across Western, Central &amp; Eastern Washington
             </p>
           </div>
 

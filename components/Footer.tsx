@@ -46,7 +46,7 @@ export default function Footer() {
   const mapZoom = cityForMap ? 11 : 8;
   const mapTitle = cityForMap
     ? `TopVolk Construction service area near ${cityForMap.name}, WA`
-    : 'TopVolk Construction service area across Western & Central Washington';
+    : 'TopVolk Construction service area across Western, Central & Eastern Washington';
 
   return (
     <footer className="bg-gray-900 text-gray-300">

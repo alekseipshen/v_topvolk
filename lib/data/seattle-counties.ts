@@ -7,6 +7,10 @@ export interface County {
   description: string;
   totalCities: number;
   cities: string[];
+  // Metro area named in city-page copy ("...and the wider X"). Unset = Seattle
+  // metro. Set for counties far from Puget Sound so a Spokane page does not
+  // claim to be part of the Seattle metro.
+  metro?: string;
 }
 
 export const seattleCounties: County[] = [
@@ -273,6 +277,26 @@ export const seattleCounties: County[] = [
     cities: [
       'Cle Elum',
       'Ellensburg'
+    ]
+  },
+  {
+    // Added 2026-12-07 at the owner's request (Spokane and nearby towns).
+    name: 'Spokane County',
+    slug: 'spokane-county',
+    description: 'Serving Spokane County in Eastern Washington including Spokane, Spokane Valley and Liberty Lake',
+    totalCities: 10,
+    metro: 'Spokane area',
+    cities: [
+      'Airway Heights',
+      'Cheney',
+      'Deer Park',
+      'Liberty Lake',
+      'Mead',
+      'Medical Lake',
+      'Newman Lake',
+      'Otis Orchards',
+      'Spokane',
+      'Spokane Valley'
     ]
   }
 ];

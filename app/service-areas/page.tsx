@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { PHONE_NUMBER, PHONE_DISPLAY, BUSINESS_NAME } from '@/lib/utils';
 
 export const metadata = {
-  title: 'Service Areas | Home Renovation Across Western & Central Washington',
-  description: 'TopVolk Construction serves 100+ cities across Western & Central Washington — Seattle metro, Olympic Peninsula, North Sound, South Sound, and the Wenatchee Valley. Call (206) 591-1096.',
+  title: 'Service Areas | Home Renovation Across Washington State',
+  description: 'TopVolk Construction serves 100+ cities across Western, Central and Eastern Washington — Seattle metro, Olympic Peninsula, North Sound, South Sound, the Wenatchee Valley and Spokane. Call (206) 591-1096.',
   alternates: {
     canonical: 'https://www.topvolk.org/service-areas',
   },
@@ -35,10 +35,10 @@ export default function ServiceAreasPage() {
               </div>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              We Serve Western & Central Washington
+              We Serve Western, Central & Eastern Washington
             </h1>
             <p className="text-xl md:text-2xl text-gold-100 mb-8">
-              Professional home renovation services across {counties.length} counties — from the Olympic Peninsula to the Wenatchee Valley
+              Professional home renovation services across {counties.length} counties — from the Olympic Peninsula to Spokane
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <a
@@ -63,13 +63,13 @@ export default function ServiceAreasPage() {
             </h2>
             <div className="text-gray-700 space-y-4">
               <p className="text-base md:text-lg leading-relaxed">
-                <strong>{BUSINESS_NAME}</strong> handles home renovation across Western and
-                Central Washington. Our experienced team delivers quality
+                <strong>{BUSINESS_NAME}</strong> handles home renovation across Western, Central
+                and Eastern Washington. Our experienced team delivers quality
                 craftsmanship for kitchen remodels, bathroom renovations, deck installations, and more.
               </p>
               <p className="text-base md:text-lg leading-relaxed">
                 We work with homeowners throughout the Seattle metro, North Sound, Olympic Peninsula, South Sound,
-                Southwest Washington, and the Wenatchee Valley. Licensed, insured, and committed to exceeding
+                Southwest Washington, the Wenatchee Valley and the Spokane area. Licensed, insured, and committed to exceeding
                 expectations on every project.
               </p>
             </div>
@@ -85,7 +85,7 @@ export default function ServiceAreasPage() {
               Our Service Regions
             </h2>
             <p className="text-xl text-gray-600">
-              Serving {counties.length} counties across Western & Central Washington
+              Serving {counties.length} counties across Western, Central & Eastern Washington
             </p>
           </div>
 
@@ -158,7 +158,7 @@ export default function ServiceAreasPage() {
               Don&apos;t See Your City?
             </h2>
             <p className="text-xl text-blue-100 mb-8">
-              We serve homeowners across Western and Central Washington. Call us to discuss your renovation project.
+              We serve homeowners across Western, Central and Eastern Washington. Call us to discuss your renovation project.
             </p>
             <a
               href={`tel:${PHONE_NUMBER}`}
