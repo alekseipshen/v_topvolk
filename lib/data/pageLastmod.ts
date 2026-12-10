@@ -17,6 +17,7 @@ export const PAGE_LASTMOD: Record<string, string> = {
   '/blog/main-floor-remodel-cost-seattle': '2026-10-30',
   '/blog/seattle-adu-electrical-service': '2026-11-16',
   '/blog/seattle-remodel-permits': '2026-11-16',
+  '/blog/tub-to-shower-conversion-seattle': '2026-12-10',
   '/blog/whole-house-renovation-cost-seattle': '2026-10-30',
   '/cities/aberdeen': '2026-12-07',
   '/cities/airway-heights': '2026-12-07',
