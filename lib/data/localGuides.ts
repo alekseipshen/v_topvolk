@@ -13,6 +13,11 @@ export interface LocalGuide {
 
 export const costGuides: LocalGuide[] = [
   {
+    href: '/blog/tub-to-shower-conversion-seattle',
+    title: 'Tub to Shower Conversion',
+    blurb: 'Will a walk-in shower fit in your tub alcove, can the old drain stay, and which permit Seattle and Bellevue ask for.',
+  },
+  {
     href: '/blog/basement-egress-window-legal-bedroom-seattle',
     title: 'Basement Egress Windows',
     blurb: 'A legal basement bedroom in Seattle or Bellevue: window size, ceiling height, which permit you need and cost per window.',
@@ -76,13 +81,14 @@ export const costGuides: LocalGuide[] = [
 // was not enough. Keep each list short (2-4) and only to pages that are index,follow.
 const GUIDES_BY_SERVICE: Record<string, string[]> = {
   'kitchen-remodel': ['/blog/kitchen-remodel-cost-seattle', '/blog/seattle-remodel-permits', '/blog/main-floor-remodel-cost-seattle', '/services/kitchen-remodel/shoreline'],
-  'bathroom-remodel': ['/blog/bathroom-remodel-cost-seattle', '/blog/seattle-remodel-permits', '/blog/whole-house-renovation-cost-seattle', '/blog/main-floor-remodel-cost-seattle'],
+  'bathroom-remodel': ['/blog/tub-to-shower-conversion-seattle', '/blog/bathroom-remodel-cost-seattle', '/blog/seattle-remodel-permits', '/blog/whole-house-renovation-cost-seattle'],
   'basement-finishing': ['/blog/basement-egress-window-legal-bedroom-seattle', '/blog/basement-finishing-cost-seattle', '/blog/seattle-remodel-permits', '/services/basement-finishing/kirkland', '/blog/whole-house-renovation-cost-seattle'],
   'deck-installation': ['/blog/deck-cost-seattle', '/services/deck-installation/duvall', '/services/deck-installation/sumner'],
   'adu-construction': ['/blog/garage-to-adu-conversion-eastside', '/blog/adu-dadu-rules-cost-eastside', '/blog/seattle-adu-electrical-service', '/services/adu-construction/kirkland', '/blog/whole-house-renovation-cost-seattle'],
   'general-contracting': ['/blog/seattle-remodel-permits', '/blog/whole-house-renovation-cost-seattle', '/blog/main-floor-remodel-cost-seattle', '/blog/adu-dadu-rules-cost-eastside'],
   'home-additions': ['/blog/adu-dadu-rules-cost-eastside', '/blog/seattle-remodel-permits', '/blog/main-floor-remodel-cost-seattle', '/blog/whole-house-renovation-cost-seattle'],
-  'garage-construction': ['/blog/garage-to-adu-conversion-eastside', '/blog/adu-dadu-rules-cost-eastside'],
+  'garage-construction': ['/blog/garage-to-adu-conversion-eastside', '/blog/adu-dadu-rules-cost-eastside', '/blog/seattle-remodel-permits'],
+  'tile-installation': ['/blog/tub-to-shower-conversion-seattle', '/blog/bathroom-remodel-cost-seattle', '/blog/kitchen-remodel-cost-seattle'],
   'flooring-installation': ['/services/flooring-installation/bothell', '/blog/main-floor-remodel-cost-seattle', '/blog/whole-house-renovation-cost-seattle'],
   // Electrical is subcontracted, but the hub exists and was "Crawled - currently
   // not indexed" since 27.06; the ADU electrical guide is the one text we have for it.

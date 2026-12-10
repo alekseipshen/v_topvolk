@@ -15,6 +15,7 @@ import { seattleCounties } from '@/lib/data/seattle-counties';
 import { BUSINESS_NAME, PHONE_DISPLAY, PHONE_NUMBER } from '@/lib/utils';
 import { serviceCityHref } from '@/lib/data/serviceCityLinks';
 import { guidesForService } from '@/lib/data/localGuides';
+import { getHubContent } from '@/lib/data/hubContent';
 
 const SITE_URL = 'https://www.topvolk.org';
 
@@ -37,10 +38,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { service: serviceSlug } = await params;
   const service = services.find(s => s.slug === serviceSlug);
   if (!service) return {};
-  
+  const hub = getHubContent(service.slug);
+
   return {
-    title: `${service.name} in Seattle Area`,
-    description: `Professional ${service.name.toLowerCase()} in Seattle, Bellevue, Tacoma. Licensed and insured contractor. Call ${PHONE_DISPLAY} for a free estimate.`,
+    title: hub?.metaTitle ?? `${service.name} in Seattle Area`,
+    description: hub?.metaDescription ?? `Professional ${service.name.toLowerCase()} in Seattle, Bellevue, Tacoma. Licensed and insured contractor. Call ${PHONE_DISPLAY} for a free estimate.`,
     keywords: `${service.name.toLowerCase()}, Seattle, ${service.slug}, home renovation, construction contractor`,
     alternates: {
       canonical: `${SITE_URL}/services/${service.slug}`,
@@ -62,7 +64,9 @@ export default async function ServicePage({ params }: PageProps) {
   }
   
   // Single source for the visible FAQ block and the FAQPage JSON-LD below.
-  const faqItems = buildServiceFaqs(service);
+  // Hubs with their own source-checked copy (lib/data/hubContent.ts) use their own FAQ.
+  const hub = getHubContent(service.slug);
+  const faqItems = hub ? hub.faqs : buildServiceFaqs(service);
   // Cost & permit guides for this service (lib/data/localGuides.ts); empty for most trades.
   const guides = guidesForService(service.slug);
 
@@ -86,7 +90,7 @@ export default async function ServicePage({ params }: PageProps) {
 
       <Hero
         title={`${service.name} in Seattle Area`}
-        subtitle={`Professional ${service.name.toLowerCase()} services • Licensed & Insured • Free estimates`}
+        subtitle={hub?.heroSubtitle ?? `Professional ${service.name.toLowerCase()} services • Licensed & Insured • Free estimates`}
         applianceImage={service.image}
       />
       
@@ -194,7 +198,34 @@ export default async function ServicePage({ params }: PageProps) {
 
       <Reviews />
 
-      {/* SEO Content */}
+      {/* SEO Content: own copy for hubs listed in lib/data/hubContent.ts, the shared text for the rest */}
+      {hub ? (
+        <section className="py-12 bg-white">
+          <div className="container mx-auto px-4">
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">{hub.heading}</h2>
+              <p className="text-base md:text-lg leading-relaxed text-gray-700 mb-8">{hub.intro}</p>
+              {hub.sections.map((section) => (
+                <div key={section.heading} className="mb-8">
+                  <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">{section.heading}</h3>
+                  <div className="text-gray-700 space-y-4">
+                    {section.paragraphs.map((para, i) => (
+                      <p key={i} className="text-base md:text-lg leading-relaxed">{para}</p>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <p className="text-base md:text-lg leading-relaxed text-gray-700">
+                Call{' '}
+                <a href={`tel:${PHONE_NUMBER}`} className="text-gold-500 font-semibold hover:underline">
+                  {PHONE_DISPLAY}
+                </a>{' '}
+                or use the form on this page to book a free on-site estimate.
+              </p>
+            </div>
+          </div>
+        </section>
+      ) : (
       <section className="py-12 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
@@ -226,6 +257,7 @@ export default async function ServicePage({ params }: PageProps) {
           </div>
         </div>
       </section>
+      )}
       
       {/* Cost & permit guides for this service: crawl path from a hub that is
           recrawled every few days to posts and local pages that are not. */}

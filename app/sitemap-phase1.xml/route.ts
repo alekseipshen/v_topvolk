@@ -35,6 +35,7 @@ export async function GET() {
     { loc: `${baseUrl}/blog/seattle-remodel-permits`, lastmod: pageLastmod('/blog/seattle-remodel-permits'), changefreq: 'monthly', priority: 0.85 },
     { loc: `${baseUrl}/blog/basement-egress-window-legal-bedroom-seattle`, lastmod: pageLastmod('/blog/basement-egress-window-legal-bedroom-seattle'), changefreq: 'monthly', priority: 0.85 },
     { loc: `${baseUrl}/blog/garage-to-adu-conversion-eastside`, lastmod: pageLastmod('/blog/garage-to-adu-conversion-eastside'), changefreq: 'monthly', priority: 0.85 },
+    { loc: `${baseUrl}/blog/tub-to-shower-conversion-seattle`, lastmod: pageLastmod('/blog/tub-to-shower-conversion-seattle'), changefreq: 'monthly', priority: 0.85 },
 
     // All service pages (29 services)
     ...services.map((service) => ({
