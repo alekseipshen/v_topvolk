@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -8,6 +8,7 @@ import UsPhoneInput, { isValidUsPhone, usNationalDigits } from '@/components/UsP
 import { services } from '@/lib/data/services';
 import SubmitConsentNotice from '@/components/SubmitConsentNotice';
 import { CONSENT_VERSION } from '@/lib/consent';
+import { antiSpamFields, markFormStarted } from '@/lib/leads/antiSpamFields';
 
 const formSchema = z.object({
   name: z.string().trim().max(100).optional(),
@@ -44,6 +45,11 @@ export default function LeadForm({ defaultService = '' }: LeadFormProps) {
     },
   });
 
+  // Fill-time stamp for lib/leads/spamCheck.ts: set when the form mounts.
+  useEffect(() => {
+    markFormStarted('website-url-form');
+  }, []);
+
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
     setSubmitStatus('idle');
@@ -68,11 +74,14 @@ export default function LeadForm({ defaultService = '' }: LeadFormProps) {
           consentVersion: CONSENT_VERSION,
           recaptchaToken: 'bypass',
           gaTracked: typeof window !== 'undefined' && !!(window as any).google_tag_manager?.['GTM-NFXZKDN6'],
+          ...antiSpamFields('website-url-form'),
         }),
       });
 
       if (response.ok) {
-        if (typeof window !== 'undefined' && (window as any).dataLayer) {
+        const result = await response.json().catch(() => ({}));
+        // c === 0: filtered as spam on the server, so no conversion is counted.
+        if (result?.c !== 0 && typeof window !== 'undefined' && (window as any).dataLayer) {
           (window as any).dataLayer.push({
             event: 'lead_submitted',
             lead_data: {
@@ -111,6 +120,15 @@ export default function LeadForm({ defaultService = '' }: LeadFormProps) {
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            {/* Honeypot (lib/leads/spamCheck.ts): off-screen, skipped by keyboard and screen
+               readers, left empty by people. Bots that fill every field get dropped. */}
+            <div
+              aria-hidden="true"
+              style={{ position: 'absolute', left: '-10000px', top: 'auto', width: '1px', height: '1px', overflow: 'hidden' }}
+            >
+              <label htmlFor="website-url-form">Website</label>
+              <input type="text" id="website-url-form" name="website_url" tabIndex={-1} autoComplete="off" defaultValue="" />
+            </div>
             {/* Service */}
             <div>
               <label htmlFor="inline-service" className="block text-sm font-semibold text-gray-700 mb-1">

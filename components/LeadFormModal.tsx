@@ -9,6 +9,7 @@ import { X } from 'lucide-react';
 import { services } from '@/lib/data/services';
 import SubmitConsentNotice from '@/components/SubmitConsentNotice';
 import { CONSENT_VERSION } from '@/lib/consent';
+import { antiSpamFields, markFormStarted } from '@/lib/leads/antiSpamFields';
 
 const formSchema = z.object({
   name: z.string().trim().max(100).optional(),
@@ -55,6 +56,11 @@ export default function LeadFormModal({ isOpen, onClose, defaultService = '' }: 
     }
   }, [defaultService, setValue]);
 
+  // Fill-time stamp for lib/leads/spamCheck.ts: set each time the modal opens.
+  useEffect(() => {
+    if (isOpen) markFormStarted('website-url-modal');
+  }, [isOpen]);
+
   const watchedData = watch();
 
   const onSubmit = async (data: FormData) => {
@@ -81,11 +87,14 @@ export default function LeadFormModal({ isOpen, onClose, defaultService = '' }: 
           consentVersion: CONSENT_VERSION,
           recaptchaToken: 'bypass',
           gaTracked: typeof window !== 'undefined' && !!(window as any).google_tag_manager?.['GTM-NFXZKDN6'],
+          ...antiSpamFields('website-url-modal'),
         }),
       });
 
       if (response.ok) {
-        if (typeof window !== 'undefined' && (window as any).dataLayer) {
+        const result = await response.json().catch(() => ({}));
+        // c === 0: filtered as spam on the server, so no conversion is counted.
+        if (result?.c !== 0 && typeof window !== 'undefined' && (window as any).dataLayer) {
           (window as any).dataLayer.push({
             event: 'lead_submitted',
             lead_data: {
@@ -141,6 +150,15 @@ export default function LeadFormModal({ isOpen, onClose, defaultService = '' }: 
 
         {submitStatus !== 'success' ? (
           <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col flex-1 min-h-0">
+            {/* Honeypot (lib/leads/spamCheck.ts): off-screen, skipped by keyboard and screen
+               readers, left empty by people. Bots that fill every field get dropped. */}
+            <div
+              aria-hidden="true"
+              style={{ position: 'absolute', left: '-10000px', top: 'auto', width: '1px', height: '1px', overflow: 'hidden' }}
+            >
+              <label htmlFor="website-url-modal">Website</label>
+              <input type="text" id="website-url-modal" name="website_url" tabIndex={-1} autoComplete="off" defaultValue="" />
+            </div>
             {/* Fields (scroll only if the screen is too short); phone, the one required field, first */}
             <div className="flex-1 min-h-0 overflow-y-auto px-5 sm:px-6 pt-4 pb-3 space-y-3">
               <p className="text-gray-600 text-sm">

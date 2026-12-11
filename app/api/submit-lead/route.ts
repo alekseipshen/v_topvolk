@@ -9,6 +9,8 @@ import {
 } from '@/lib/email-templates';
 import { sendServerLead, GA4_SESSION_COOKIE } from '@/lib/server/ga4';
 import { CONSENT_TEXTS, CONSENT_METHODS, LEGACY_CONSENT_VERSION } from '@/lib/consent';
+import { checkSpam, ANTISPAM_FIELDS } from '@/lib/leads/spamCheck';
+import { checkLeadSpam } from '@/lib/leadSpamFilter';
 
 interface LeadData {
   name: string;
@@ -122,7 +124,7 @@ async function sendTelegram(data: {
   url?: string;
   timestamp?: string;
   callConsent?: boolean;
-}): Promise<boolean> {
+}, spamReasons?: string[]): Promise<boolean> {
   const botToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
   const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
 
@@ -135,8 +137,13 @@ async function sendTelegram(data: {
     ? new Date(data.timestamp).toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })
     : new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' });
 
+  // Content-filter hits (lib/leadSpamFilter.ts) keep the full body but get a SPAM header.
+  const header = spamReasons
+    ? [`🚫 <b>SPAM (filtered) — not a real lead</b>`, `Reason: ${escapeHtml(spamReasons.join('; '))}`]
+    : [`🔔 <b>New Lead — TopVolk Construction</b>`];
+
   const text = [
-    `🔔 <b>New Lead — TopVolk Construction</b>`,
+    ...header,
     ``,
     `👤 <b>Name:</b> ${escapeHtml(data.name || 'not provided')}`,
     `📞 <b>Phone:</b> ${escapeHtml(data.phone)}`,
@@ -277,6 +284,21 @@ export async function POST(request: NextRequest) {
   try {
     const data: LeadData = await request.json();
 
+    // Silent spam filter (lib/leads/spamCheck.ts): honeypot, under-3-second fill,
+    // 3+ links. Same 200 as a real lead so a bot learns nothing; nothing is delivered.
+    const verdict = checkSpam(data as unknown as Record<string, unknown>);
+    if (verdict.spam) {
+      const xff = request.headers.get('x-forwarded-for');
+      console.warn(`[submit-lead] spam_rejected: ${verdict.reason}`, {
+        fillMs: verdict.fillMs,
+        ip: xff ? xff.split(',')[0]?.trim() ?? null : null,
+        ua: request.headers.get('user-agent'),
+        page: request.headers.get('referer') || null,
+      });
+      return NextResponse.json({ success: true, message: 'Lead submitted successfully', c: 0 });
+    }
+    for (const f of ANTISPAM_FIELDS) delete (data as unknown as Record<string, unknown>)[f];
+
     // Phone is the only required field (owner's call, 2026-11-20); name, service, email optional
     data.name = typeof data.name === 'string' ? data.name.trim() : '';
     if (!data.phone) {
@@ -313,6 +335,33 @@ export async function POST(request: NextRequest) {
       } catch (error) {
         console.log('reCAPTCHA verification failed, proceeding without it');
       }
+    }
+
+    // Content filter (lib/leadSpamFilter.ts): a hit goes to Telegram only, marked SPAM.
+    // No n8n, no email, no Postgres row, no GA4 MP; the browser gets the normal 200 with c: 0.
+    const spamCheck = checkLeadSpam({
+      name: data.name,
+      email: data.email || '',
+      phone: data.phone,
+      service: data.service || '',
+      message: data.message || '',
+    });
+    if (spamCheck.spam) {
+      console.log(`lead spam_filtered score=${spamCheck.score} reasons=${spamCheck.reasons.join('; ')}`);
+      await sendTelegram(
+        {
+          name: data.name,
+          phone: data.phone,
+          email: data.email || '',
+          message: data.message,
+          service: data.service,
+          url: request.headers.get('referer') || 'unknown',
+          timestamp: new Date().toISOString(),
+          callConsent: data.callConsent === true,
+        },
+        spamCheck.reasons,
+      );
+      return NextResponse.json({ success: true, message: 'Lead submitted successfully', c: 0 });
     }
 
     // Prepare lead data for n8n webhook
@@ -411,6 +460,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message: 'Lead submitted successfully',
+      c: 1,
     });
   } catch (error) {
     console.error('Lead submission error:', error);
