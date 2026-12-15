@@ -105,12 +105,15 @@ export const services = [
     hidden: true
   },
   {
+    // HVAC (2026-12-15, owner's request): same as plumbing and electrical, coordination
+    // only. Licensed HVAC subcontractors install the equipment and ducts and handle the
+    // mechanical permit; TopVolk schedules them and does the framing, drywall and finish.
     slug: 'hvac',
-    name: 'HVAC',
-    title: 'HVAC',
-    description: 'Heating, ventilation, and air conditioning installation and repair services.',
+    name: 'HVAC Coordination',
+    title: 'HVAC Coordination for Remodels',
+    description: 'Heating and cooling for your remodel, coordinated in one project: heat pumps, mini-splits, ductwork and the mechanical permit are handled by licensed HVAC subcontractors, and TopVolk schedules them and does the framing, drywall, paint and finish around the new system.',
     image: '/assets/services/hvac.jpg',
-    services: ['HVAC installation', 'Furnace installation', 'AC installation', 'Ductwork'],
+    services: ['Licensed HVAC subcontractor scheduled into your remodel', 'Mechanical permit and inspections coordinated with the build', 'Framing chases and soffits for new ductwork and line sets', 'Drywall, paint and finish after the HVAC work'],
     hidden: true
   },
   {

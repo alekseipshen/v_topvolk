@@ -96,6 +96,9 @@ const GUIDES_BY_SERVICE: Record<string, string[]> = {
   // Plumbing is subcontracted too (hub copy since 2026-12-15); the tub-to-shower guide
   // is where plumbing and our tile work meet.
   'plumbing': ['/blog/tub-to-shower-conversion-seattle', '/blog/bathroom-remodel-cost-seattle'],
+  // HVAC is subcontracted as well (hub copy since 2026-12-15); the basement guide compares
+  // a duct extension with a mini-split, the ADU guide covers the build around it.
+  'hvac': ['/blog/basement-finishing-cost-seattle', '/blog/adu-dadu-rules-cost-eastside'],
 };
 
 export function guidesForService(serviceSlug: string): LocalGuide[] {

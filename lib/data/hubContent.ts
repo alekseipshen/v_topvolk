@@ -336,6 +336,69 @@ const hubContent: Record<string, HubContent> = {
       },
     ],
   },
+  // HVAC (2026-12-15, owner's request, same as electrical and plumbing): coordination only.
+  // Licensed HVAC subcontractors size and install the equipment, ducts and line sets and
+  // handle the mechanical permit; TopVolk does the construction around them. No incentive
+  // or tax credit figures (the federal 25C heat pump credit ended after 2025).
+  'hvac': {
+    metaTitle: 'HVAC Coordination for Remodels in Seattle & Bellevue | TopVolk',
+    metaDescription:
+      'Heating and cooling in your remodel without managing trades yourself: licensed HVAC subcontractors install the heat pump, mini-split or ductwork and handle the mechanical permit, TopVolk schedules them and does the framing, drywall and finish. Free on-site estimate.',
+    heroSubtitle: 'Licensed HVAC subcontractors, one general contractor running the project • Framing, drywall and finish around the new system • Free on-site estimate',
+    heading: 'How HVAC Work Runs on a TopVolk Remodel',
+    intro:
+      'TopVolk Construction is a licensed and insured Washington general contractor, and we do not sell HVAC work as a separate trade. When a basement, addition, ADU or larger remodel needs a heat pump, a ductless mini-split, a furnace replacement or new duct runs, the equipment, ductwork, refrigerant lines and the mechanical permit for that work are handled by licensed HVAC subcontractors. We plan that work into the remodel, schedule the HVAC crew around framing and inspections, and our crew builds and finishes around it, so you have one contact for the whole project.',
+    sections: [
+      {
+        heading: 'Who does what',
+        paragraphs: [
+          'The licensed HVAC subcontractor sizes the system with a load calculation, installs the equipment, ducts and refrigerant line sets, commissions the system and handles the mechanical permit and its inspections.',
+          'TopVolk runs everything around it: the remodel plan and schedule, the framing for duct chases and soffits, the walls and ceilings that have to be opened, the order of trades, and the drywall, insulation, paint and trim once the HVAC work is done.',
+        ],
+      },
+      {
+        heading: 'Why the order of work matters',
+        paragraphs: [
+          'New duct runs and line sets go in while the walls and ceilings are open, and they have to pass the rough-in inspection before insulation and drywall cover them. We book the HVAC subcontractor, the inspection and our drywall crew in sequence, so the room does not sit open waiting for the next trade.',
+          'Where the new system goes is a construction decision as much as an HVAC one: a duct run needs a chase or a soffit, a mini-split head needs a wall penetration and a line-set path. Planning that before framing avoids cutting finished walls later.',
+        ],
+      },
+      {
+        heading: 'Finishing a basement or building an ADU?',
+        paragraphs: [
+          'A finished basement usually needs its own heating plan, either an extension of the existing ductwork or a ductless mini-split. Our basement finishing cost guide compares both options, and our ADU pages cover the full build around them.',
+        ],
+      },
+      {
+        heading: 'How a project runs with TopVolk',
+        paragraphs: [
+          'You get a free on-site estimate for the whole remodel, a written workmanship warranty in the contract, and $100 for every day the work runs past the agreed deadline.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Does TopVolk do HVAC work itself?',
+        answer:
+          'No. TopVolk is a general contractor. Heat pumps, mini-splits, furnaces and ductwork on our projects are installed by licensed HVAC subcontractors. We coordinate their schedule with the rest of the remodel and handle the framing, drywall, paint and finish.',
+      },
+      {
+        question: 'Who handles the mechanical permit?',
+        answer:
+          'The licensed HVAC subcontractor. Installing or replacing a furnace, heat pump or ductless system usually needs a mechanical permit from the city or county, with a rough-in and a final inspection. We schedule those inspections with the rest of the project.',
+      },
+      {
+        question: 'Do I have to hire and manage the HVAC contractor myself?',
+        answer:
+          'No. The licensed HVAC contractor comes in as part of your remodel, and we schedule the work, the inspections and the finish work around it, so you deal with one contractor.',
+      },
+      {
+        question: 'Which areas do you serve?',
+        answer:
+          'Seattle, Bellevue, Kirkland, Redmond, Renton and communities across King, Snohomish and Pierce counties. The full list is on our service areas page.',
+      },
+    ],
+  },
 };
 
 export function getHubContent(slug: string): HubContent | undefined {

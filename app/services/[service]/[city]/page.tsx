@@ -25,6 +25,7 @@ const SITE_URL = 'https://www.topvolk.org';
 const COORDINATED_TRADES: Record<string, { trade: string; finish: string }> = {
   electrical: { trade: 'electrical', finish: 'drywall patching, paint and finish after the electricians' },
   plumbing: { trade: 'plumbing', finish: 'walls, floors, tile and paint around the new lines' },
+  hvac: { trade: 'HVAC', finish: 'framing, drywall, paint and finish around the new ducts and equipment' },
 };
 
 interface PageProps {
