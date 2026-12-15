@@ -214,6 +214,128 @@ const hubContent: Record<string, HubContent> = {
       },
     ],
   },
+  // Electrical and plumbing (2026-12-15, owner's request): TopVolk is a general contractor,
+  // so these hubs describe coordination, not trade work. Licensed subcontractors do the
+  // wiring, piping and their permits; TopVolk schedules them and does the surrounding
+  // construction (walls, drywall, tile, paint, finish). Permit facts reuse what the site
+  // already publishes (ADU electrical guide, tile hub).
+  'electrical': {
+    metaTitle: 'Electrical Coordination for Remodels in Seattle & Bellevue | TopVolk',
+    metaDescription:
+      'Electrical in your remodel without managing trades yourself: licensed electrical subcontractors do the wiring, panels and electrical permits, TopVolk schedules them and finishes the drywall and paint. Free on-site estimate.',
+    heroSubtitle: 'Licensed electrical subcontractors, one general contractor running the project • Drywall, paint and finish after the electricians • Free on-site estimate',
+    heading: 'How Electrical Work Runs on a TopVolk Remodel',
+    intro:
+      'TopVolk Construction is a licensed and insured Washington general contractor, and we do not sell electrical work as a separate trade. When a kitchen, bathroom, basement or ADU needs new circuits, a panel upgrade or new lighting, the electrical work and the electrical permit are handled by a licensed electrical contractor working as our subcontractor. We plan that work into the remodel, schedule the electrician around framing and inspections, and our crew closes up the walls afterwards, so you have one contact for the whole project.',
+    sections: [
+      {
+        heading: 'Who does what',
+        paragraphs: [
+          'The licensed electrical subcontractor designs the circuits, does the wiring and panel work and pulls the electrical permit. In Seattle that permit comes from SDCI, and the person pulling it must hold a Washington State electrical contractor license, unless owners are doing the work themselves on a home they own and live in.',
+          'TopVolk runs everything around it: the remodel plan and schedule, the walls and ceilings that have to be opened, the order of trades, and the drywall, patching, paint and trim once the electrician is done.',
+        ],
+      },
+      {
+        heading: 'Why the order of work matters',
+        paragraphs: [
+          'New wiring goes in while the walls are open, and it has to pass inspection before insulation and drywall cover it. When the electrician and the drywall crew are booked by different people, walls can sit open for days waiting on an inspection. We book the electrician, the inspection and our drywall crew in sequence so the room keeps moving.',
+          'Electrical work leaves holes in walls and ceilings. On our projects closing them is part of the job: drywall patches, paint and finish, so the room is ready to use rather than cut open.',
+        ],
+      },
+      {
+        heading: 'Planning an ADU or a bigger remodel?',
+        paragraphs: [
+          'An ADU raises the biggest electrical question: a subpanel on the house service or a separate meter. Our ADU electrical guide walks through both options in Seattle, the SDCI permit and inspections and the City Light application, so you can decide before the site plan is drawn.',
+        ],
+      },
+      {
+        heading: 'How a project runs with TopVolk',
+        paragraphs: [
+          'You get a free on-site estimate for the whole remodel, a written workmanship warranty in the contract, and $100 for every day the work runs past the agreed deadline.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Does TopVolk do electrical work itself?',
+        answer:
+          'No. TopVolk is a general contractor. Wiring, panel work and electrical permits on our projects are done by licensed electrical contractors working as our subcontractors. We coordinate their schedule with the rest of the remodel and handle the drywall, paint and finish.',
+      },
+      {
+        question: 'Who pulls the electrical permit?',
+        answer:
+          'The licensed electrical subcontractor. In Seattle, SDCI requires the person pulling an electrical permit to hold a Washington State electrical contractor license, unless owners are doing the work themselves on a home they own and live in.',
+      },
+      {
+        question: 'Do I have to hire and manage the electrician myself?',
+        answer:
+          'No. The licensed electrician comes in as part of your remodel, and we schedule the work, the inspections and the wall repair around it, so you deal with one contractor.',
+      },
+      {
+        question: 'Which areas do you serve?',
+        answer:
+          'Seattle, Bellevue, Kirkland, Redmond, Renton and communities across King, Snohomish and Pierce counties. The full list is on our service areas page.',
+      },
+    ],
+  },
+  'plumbing': {
+    metaTitle: 'Plumbing Coordination for Remodels in Seattle & Bellevue | TopVolk',
+    metaDescription:
+      'Plumbing in your remodel without managing trades yourself: licensed plumbing subcontractors do the pipe, drain and fixture work and the permit, TopVolk schedules them and finishes the walls, tile and paint. Free on-site estimate.',
+    heroSubtitle: 'Licensed plumbing subcontractors, one general contractor running the project • Walls, tile and paint after the plumbers • Free on-site estimate',
+    heading: 'How Plumbing Work Runs on a TopVolk Remodel',
+    intro:
+      'TopVolk Construction is a licensed and insured Washington general contractor, and we do not sell plumbing as a separate trade. When a bathroom, kitchen, basement or ADU needs a moved drain, a new shower valve or new supply lines, the plumbing work and its permit are handled by licensed plumbing subcontractors. We plan that work into the remodel, schedule the plumber around demolition and inspections, and our crew finishes the walls, floors and tile around the new lines, so you have one contact for the whole project.',
+    sections: [
+      {
+        heading: 'Who does what',
+        paragraphs: [
+          'The licensed plumbing subcontractor does the pipe, drain and fixture work and handles the plumbing permit. Replacing a tub or shower needs a plumbing permit in Bellevue and the other Eastside cities, and in Seattle the plumbing permit and inspection come from Public Health – Seattle & King County.',
+          'TopVolk runs everything around it: demolition, opening and closing walls and floors, waterproofing and tile in wet areas, drywall and paint, and the order of trades.',
+        ],
+      },
+      {
+        heading: 'Why the order of work matters',
+        paragraphs: [
+          'Drain and supply lines go in while the floor and walls are open, and they have to pass inspection before they are covered. We book the plumber, the inspection and our tile and drywall crew in sequence, so a bathroom does not sit open waiting for the next trade.',
+        ],
+      },
+      {
+        heading: 'Planning a bathroom or an ADU?',
+        paragraphs: [
+          'Turning a tub into a walk-in shower is one of the most common jobs where plumbing and tile meet. Our tub-to-shower guide covers the drain, the valve, the waterproofing and the permit, and our bathroom and ADU pages show the full remodel around them.',
+        ],
+      },
+      {
+        heading: 'How a project runs with TopVolk',
+        paragraphs: [
+          'You get a free on-site estimate for the whole remodel, a written workmanship warranty in the contract, and $100 for every day the work runs past the agreed deadline.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Does TopVolk do plumbing work itself?',
+        answer:
+          'No. TopVolk is a general contractor. Pipe, drain and fixture work on our projects is done by licensed plumbing subcontractors. We coordinate their schedule with the rest of the remodel and handle the walls, tile, paint and finish.',
+      },
+      {
+        question: 'Does a bathroom remodel need a plumbing permit?',
+        answer:
+          'Replacing a tub, a shower or a shower valve needs a plumbing permit in Bellevue and the other Eastside cities, and in Seattle the plumbing permit and inspection come from Public Health – Seattle & King County. On our projects the licensed plumbing subcontractor handles it.',
+      },
+      {
+        question: 'Do I have to hire and manage the plumber myself?',
+        answer:
+          'No. The licensed plumber comes in as part of your remodel, and we schedule the work, the inspections and the finish work around it, so you deal with one contractor.',
+      },
+      {
+        question: 'Which areas do you serve?',
+        answer:
+          'Seattle, Bellevue, Kirkland, Redmond, Renton and communities across King, Snohomish and Pierce counties. The full list is on our service areas page.',
+      },
+    ],
+  },
 };
 
 export function getHubContent(slug: string): HubContent | undefined {

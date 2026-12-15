@@ -93,6 +93,9 @@ const GUIDES_BY_SERVICE: Record<string, string[]> = {
   // Electrical is subcontracted, but the hub exists and was "Crawled - currently
   // not indexed" since 27.06; the ADU electrical guide is the one text we have for it.
   'electrical': ['/blog/seattle-adu-electrical-service', '/blog/adu-dadu-rules-cost-eastside'],
+  // Plumbing is subcontracted too (hub copy since 2026-12-15); the tub-to-shower guide
+  // is where plumbing and our tile work meet.
+  'plumbing': ['/blog/tub-to-shower-conversion-seattle', '/blog/bathroom-remodel-cost-seattle'],
 };
 
 export function guidesForService(serviceSlug: string): LocalGuide[] {

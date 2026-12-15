@@ -1,4 +1,4 @@
-title: "Olympia Electrical — Panel Upgrades, EV Circuits & Wiring Fixes"
+title: "Electrical Upgrades in an Olympia Remodel: Panels, EV Circuits and Wiring Fixes"
 
 intro: |
   Capitol Way's corridor of 1920s and 1930s Craftsman bungalows runs about two miles
@@ -9,10 +9,11 @@ intro: |
   continuously alongside a 50-amp Tesla Wall Connector, and the math stops working fast.
   Puget Sound Energy serves most of Olympia, and coordinating a panel upgrade with PSE
   means scheduling a service disconnect — that alone adds a week or more to the timeline
-  if it isn't planned correctly from the start. TopVolk Construction handles that process
-  for homeowners in the 98501 and 98502 zip codes, managing the permit through the City
-  of Olympia Development Services, the PSE coordination, and the rough-in and final
-  inspections from start to finish.
+  if it isn't planned correctly from the start. For homeowners in the 98501 and 98502
+  zip codes, a licensed electrical subcontractor pulls the electrical permit through the
+  City of Olympia Development Services and does the panel work, while TopVolk
+  Construction schedules it into the remodel, builds in the PSE disconnect, coordinates
+  the rough-in and final inspections, and then does the drywall, paint and finish.
 
 localContext: |
   Olympia's housing stock splits clearly along age lines, and the age determines the
@@ -37,9 +38,9 @@ commonProblems:
       alongside a 50-amp Level 2 charger for a Chevy Bolt or Ford F-150 Lightning. A
       50A EV circuit alone consumes half the available capacity before accounting for the
       HVAC, kitchen range, dryer, and water heater. The fix is a 200A service upgrade:
-      new meter base, new main panel (Siemens or Square D QO are the two we spec most
-      often), updated grounding electrode system, and a PSE disconnect scheduled in
-      advance. Expect three to five days of work and a permit through the City of Olympia
+      new meter base, new main panel (such as Siemens or Square D QO), updated grounding
+      electrode system, and a PSE disconnect scheduled in advance. Expect three to five
+      days of work and a permit through the City of Olympia
       Development Services. Budget roughly $4,500–$7,000 depending on panel location,
       service entrance routing, and whether the meter base needs to be relocated or
       replaced entirely."
@@ -68,9 +69,10 @@ commonProblems:
       Development Services office typically takes two to four weeks for residential
       electrical. A full rewire on a 1,400–1,800 sq ft bungalow — new wiring, updated
       panel, AFCI breakers per current NEC in all bedrooms — runs $12,000–$22,000
-      depending on wall access and whether plaster needs to be opened. TopVolk is a WA
-      Licensed Contractor and coordinates rough-in and final inspections with the city
-      inspector directly."
+      depending on wall access and whether plaster needs to be opened. The licensed
+      electrical subcontractor pulls the permit and does the rewire, while TopVolk, a
+      licensed and insured Washington general contractor, coordinates the rough-in and
+      final inspections and closes up the walls afterwards."
 
   - title: "EV Charger Circuit Installation When the Existing Panel Is Nearly Full"
     description: "A dedicated 50A or 60A circuit for a ChargePoint Home Flex or
@@ -80,8 +82,9 @@ commonProblems:
       and breaker to be rated at 125% — so a 50A breaker minimum, 6 AWG copper
       minimum. If the panel can't support the added load without exceeding 80% capacity
       during peak use, the options are a sub-panel, a load management device like an
-      Emporia Load Controller, or a full service upgrade. Load calculations get run
-      before the permit is pulled so there are no surprises at rough-in inspection.
+      Emporia Load Controller, or a full service upgrade. The licensed electrical
+      subcontractor runs the load calculation before pulling the permit, so there are
+      no surprises at rough-in inspection.
       EV charger circuit installs in Olympia, permit included, typically run
       $800–$1,600 depending on panel distance, conduit routing, and whether load
       management hardware is required."
@@ -100,15 +103,16 @@ commonProblems:
       repeatedly on pre-sale electrical upgrades across the Olympia metro."
 
 faq:
-  - q: "How fast can you get to Olympia for electrical work?"
-    a: "Olympia is roughly 60 miles south of Seattle on I-5 — typically 60 to 75 minutes
-      from our base, depending on Tacoma traffic. Estimate visits for Thurston County get
-      scheduled in morning slots to avoid the worst of the afternoon backup. From first
-      call to on-site estimate is usually three to five business days. For permitted work
+  - q: "How does TopVolk handle the electrical part of a remodel in Olympia?"
+    a: "TopVolk is a licensed and insured Washington general contractor and does not do
+      electrical work itself. A licensed electrical subcontractor does the wiring and
+      panel work, runs the load calculation and pulls the electrical permit. TopVolk
+      schedules that work into the remodel, coordinates the inspections and does the
+      drywall, paint and finish afterwards. Olympia is roughly 60 miles south of Seattle
+      on I-5, typically 60 to 75 minutes away depending on Tacoma traffic. For permitted work
       like a panel upgrade, add two to four weeks for City of Olympia permit review before
-      the work starts. Call (206) 591-1096 to get on the schedule — Vladislav does the
-      estimate himself, so you're talking directly to the person who will be on the job,
-      not a sales rep handing you off to someone else."
+      the work starts. Call (206) 591-1096 to plan the remodel with Vladislav, the owner,
+      and book a free on-site estimate."
 
   - q: "What does a 200-amp service upgrade cost in Olympia?"
     a: "A straight 200A panel upgrade in Olympia — new Siemens or Square D QO main panel,
@@ -117,45 +121,46 @@ faq:
       the number: whether the meter base needs replacement (add $600–$900), how far the
       panel sits from the service entrance, and whether subpanel wiring downstream needs
       updating. Panel location in a garage versus a central utility room can change conduit
-      routing by half a day of labor. We provide line-item quotes after the on-site visit —
-      no vague ranges. Free estimate, call (206) 591-1096."
+      routing by half a day of labor. These are typical market ranges: the exact price
+      comes from the licensed electrical contractor after a site visit. TopVolk gives a
+      free on-site estimate for the rest of the remodel: call (206) 591-1096."
 
-  - q: "Do I need a permit for electrical work in Olympia, and who handles it?"
+  - q: "Do I need a permit for electrical work in Olympia, and who pulls it?"
     a: "Yes — nearly all electrical work beyond direct device replacement requires a permit in
       Olympia. Panel upgrades, new circuits (EV chargers, sub-panels, rewiring), and service
       entrance work all go through the City of Olympia Development Services office. The permit
       application includes load calculations, a panel schedule, and sometimes a site plan.
       Plan review for residential electrical typically takes two to four weeks. The work then
-      requires rough-in inspection and a final inspection before PSE will reconnect. TopVolk
-      is a WA Licensed Contractor and handles the permit application, inspection scheduling,
-      and PSE coordination — homeowners don't have to track any of that paperwork themselves."
+      requires rough-in inspection and a final inspection before PSE will reconnect. The
+      licensed electrical subcontractor pulls the electrical permit, and TopVolk coordinates
+      the inspections and the PSE date with the rest of the remodel, so you do not have to
+      track that schedule yourself."
 
   - q: "Can knob-and-tube wiring be replaced without tearing out all the walls?"
     a: "Sometimes — but it depends on access. In South Capitol bungalows, a lot of the branch
       circuits can be fished through the attic or crawlspace without opening finished walls.
       Kitchens, bathrooms, and walls with blocking or mid-century fire-stops usually need some
-      drywall access. The estimate walk-through covers exactly which walls get opened and how
-      patching gets handled. Partial rewires — replacing the highest-risk circuits first,
+      drywall access. Before work starts, the licensed electrician and TopVolk agree which
+      walls get opened, and TopVolk's crew handles the drywall patching and paint afterwards.
+      Partial rewires — replacing the highest-risk circuits first,
       bedroom circuits for AFCI compliance and kitchen and bath circuits for GFCI — are a
       practical middle ground when budget is a constraint. Plan on $6,000–$14,000 for a
       partial rewire depending on scope and access conditions. "
 
-  - q: "What warranty do you provide on electrical work in Olympia?"
-    a: "Workmanship is guaranteed for one year from the final inspection date. If something
-      fails due to installation within that window, we come back and fix it at no charge.
-      Missed project deadlines carry a penalty clause written into the contract — that's an
-      actual contractual commitment, not a marketing line. Manufacturer warranties vary:
+  - q: "What warranty applies to a remodel with electrical work in Olympia?"
+    a: "TopVolk's contract for the remodel includes a written workmanship warranty. Ask the
+      licensed electrical contractor for the warranty terms on the electrical work itself.
+      The contract also includes $100 for every day the work runs past the agreed deadline.
+      Manufacturer warranties vary:
       Siemens and Square D both carry limited lifetime warranties on their main panels, and
       most breakers carry one-year to ten-year coverage depending on the product. All permitted
       work goes through a city inspection before the job closes — that independent third-party
       sign-off is built into the process, not optional."
 
-  - q: "Do you cover Lacey, Tumwater, and other parts of Thurston County?"
-    a: "Yes — we work throughout the Olympia metro, including Lacey (98503 and 98513),
+  - q: "Does TopVolk work in Lacey, Tumwater, and other parts of Thurston County?"
+    a: "Yes. TopVolk works throughout the Olympia metro, including Lacey (98503 and 98513),
       Tumwater (98512), and unincorporated Thurston County. Lacey and Tumwater have their
       own permit offices, so the application process differs slightly from City of Olympia
-      projects, but the electrical work and inspection sequence is the same. Scheduling for the
-      south Puget Sound area typically runs two to three weeks out for most permitted
-      projects. Call (206) 591-1096 or schedule a free on-site consultation — Vladislav
-      comes out, walks the panel and service entrance, and delivers a written quote before
-      any work starts."
+      projects, but the electrical work and inspection sequence is the same. Call
+      (206) 591-1096 or book a free on-site estimate to plan the remodel with Vladislav,
+      the owner, directly."

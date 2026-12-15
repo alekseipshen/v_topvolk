@@ -214,7 +214,7 @@ export const aduSteps: AduStep[] = [
   {
     title: 'Construction',
     description:
-      'Foundation, framing, plumbing, electrical, insulation, drywall and finishes — one team from start to finish. Construction typically runs 10–16 weeks after the permit is issued.',
+      'Foundation, framing, insulation, drywall and finishes, with plumbing and electrical done by our licensed subcontractors, all run by one general contractor from start to finish. Construction typically runs 10–16 weeks after the permit is issued.',
   },
   {
     title: 'Inspection & Handover',

@@ -1,6 +1,6 @@
 # TopVolk Construction LLC
 
-> Licensed and insured general contractor operating in Washington State, serving the greater Seattle area. We design and build kitchen remodels, bathroom renovations, decks, basement finishes, ADUs and full home additions, and provide the trades around them — framing, roofing, siding, plumbing, electrical, HVAC, tile, flooring and painting.
+> Licensed and insured general contractor operating in Washington State, serving the greater Seattle area. We design and build kitchen remodels, bathroom renovations, decks, basement finishes, ADUs and full home additions, and provide the trades around them — framing, roofing, siding, tile, flooring and painting. Plumbing and electrical work is done by licensed plumbing and electrical subcontractors that TopVolk schedules and coordinates within the project.
 
 - Phone: (206) 591-1096
 - Email: info@topvolk.org
@@ -25,7 +25,7 @@
 
 - Structural: [Framing](https://www.topvolk.org/services/framing), [Foundation Repair](https://www.topvolk.org/services/foundation-repair), [Concrete Work](https://www.topvolk.org/services/concrete-work), [Demolition](https://www.topvolk.org/services/demolition), [Carpentry](https://www.topvolk.org/services/carpentry)
 - Envelope: [Roofing](https://www.topvolk.org/services/roofing), [Siding](https://www.topvolk.org/services/siding), [Window Installation](https://www.topvolk.org/services/window-installation), [Door Installation](https://www.topvolk.org/services/door-installation), [Waterproofing](https://www.topvolk.org/services/waterproofing), [Insulation](https://www.topvolk.org/services/insulation)
-- Systems: [Plumbing](https://www.topvolk.org/services/plumbing), [Electrical](https://www.topvolk.org/services/electrical), [HVAC](https://www.topvolk.org/services/hvac)
+- Systems (licensed subcontractors, coordinated by TopVolk): [Plumbing Coordination](https://www.topvolk.org/services/plumbing), [Electrical Coordination](https://www.topvolk.org/services/electrical), [HVAC](https://www.topvolk.org/services/hvac)
 - Finishes: [Drywall Installation](https://www.topvolk.org/services/drywall-installation), [Tile Installation](https://www.topvolk.org/services/tile-installation), [Flooring Installation](https://www.topvolk.org/services/flooring-installation), [Painting](https://www.topvolk.org/services/painting)
 - Exterior and misc: [Fence Installation](https://www.topvolk.org/services/fence-installation), [Landscaping](https://www.topvolk.org/services/landscaping), [Power Washing](https://www.topvolk.org/services/power-washing), [Handyman Services](https://www.topvolk.org/services/handyman-services)
 

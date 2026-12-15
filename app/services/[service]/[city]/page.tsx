@@ -16,8 +16,16 @@ import { isServiceCityIndexable } from '@/lib/data/indexAllowlist';
 import { BUSINESS_NAME, PHONE_DISPLAY, PHONE_NUMBER } from '@/lib/utils';
 import { serviceCityHref } from '@/lib/data/serviceCityLinks';
 import OpenEstimateButton from '@/components/OpenEstimateButton';
+import { LICENSE } from '@/lib/data/business';
 
 const SITE_URL = 'https://www.topvolk.org';
+
+// Trades TopVolk coordinates but does not perform (2026-12-15, owner's request): the
+// city page says up front who does the work and pulls the permit, and what TopVolk does.
+const COORDINATED_TRADES: Record<string, { trade: string; finish: string }> = {
+  electrical: { trade: 'electrical', finish: 'drywall patching, paint and finish after the electricians' },
+  plumbing: { trade: 'plumbing', finish: 'walls, floors, tile and paint around the new lines' },
+};
 
 interface PageProps {
   params: Promise<{
@@ -148,6 +156,7 @@ export default async function ServiceCityPage({ params }: PageProps) {
   const uniqueContent = loadCityServiceContent(city.slug, service.slug);
   const faqItemsForSchema =
     uniqueContent?.faq?.map((f) => ({ question: f.q, answer: f.a })) ?? [];
+  const coordinated = COORDINATED_TRADES[service.slug];
 
   return (
     <>
@@ -191,7 +200,29 @@ export default async function ServiceCityPage({ params }: PageProps) {
           </div>
         </div>
       </section>
-      
+
+      {/* Coordinated trade: who does the work and pulls the permit, what TopVolk does */}
+      {coordinated && (
+        <section className="py-10 bg-white border-t border-gray-100">
+          <div className="container mx-auto px-4">
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+                How {coordinated.trade} work runs on a TopVolk remodel in {city.name}
+              </h2>
+              <p className="text-base md:text-lg leading-relaxed text-gray-700">
+                {BUSINESS_NAME} is a licensed Washington general contractor (WA Lic.{' '}
+                <a href={LICENSE.verifyUrl} target="_blank" rel="noopener noreferrer" className="text-gold-500 font-semibold hover:underline">
+                  {LICENSE.number}
+                </a>
+                ). The {coordinated.trade} work and its permit are handled by licensed {coordinated.trade}{' '}
+                subcontractors. We schedule them into your remodel, coordinate the inspections and do the{' '}
+                {coordinated.finish}, so you have one contact for the whole project.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Why Choose Us */}
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">

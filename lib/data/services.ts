@@ -83,21 +83,25 @@ export const services = [
     hidden: true
   },
   {
+    // Plumbing and electrical (2026-12-15, owner's request): TopVolk is a general
+    // contractor and does not advertise trade work itself. These pages describe
+    // coordination: licensed subcontractors do the trade work and its permits,
+    // TopVolk schedules them and does the drywall, paint and finish around it.
     slug: 'plumbing',
-    name: 'Plumbing',
-    title: 'Plumbing',
-    description: 'Complete plumbing services for residential projects. Installation, repair, and maintenance.',
+    name: 'Plumbing Coordination',
+    title: 'Plumbing Coordination for Remodels',
+    description: 'Plumbing for your remodel, coordinated in one project: the plumbing work and its permit are handled by licensed plumbing subcontractors, and TopVolk schedules them and finishes the walls, tile and paint around the new lines.',
     image: '/assets/services/plumbing.jpg',
-    services: ['Pipe installation', 'Fixture replacement', 'Water heater installation', 'Leak repair'],
+    services: ['Licensed plumbing subcontractor scheduled into your remodel', 'Plumbing permit and inspections coordinated with the build', 'Opening and closing walls and floors for new lines', 'Drywall, tile and paint after the plumbing work'],
     hidden: true
   },
   {
     slug: 'electrical',
-    name: 'Electrical',
-    title: 'Electrical',
-    description: 'Licensed electrical services for home renovations. Wiring, panel upgrades, and lighting installation.',
+    name: 'Electrical Coordination',
+    title: 'Electrical Coordination for Remodels',
+    description: 'Electrical for your remodel, coordinated in one project: wiring, panels and electrical permits are handled by licensed electrical subcontractors, and TopVolk schedules them and repairs the drywall, paint and finish after the electricians.',
     image: '/assets/services/electrical.jpg',
-    services: ['Wiring installation', 'Panel upgrades', 'Lighting installation', 'Outlet installation'],
+    services: ['Licensed electrical subcontractor scheduled into your remodel', 'Electrical permit and inspections coordinated with the build', 'Drywall patching after rough-in and wiring', 'Paint and finish so the room is ready to use'],
     hidden: true
   },
   {

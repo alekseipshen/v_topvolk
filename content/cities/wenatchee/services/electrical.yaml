@@ -1,4 +1,6 @@
-title: "Wenatchee Electrical — Panel Upgrades & EV Wiring for PUD Homes"
+title: "Electrical Upgrades in a Wenatchee Remodel: Panels, EV Circuits and Permits"
+
+answer: "In a Wenatchee remodel, licensed electrical subcontractors handle panel, EV circuit and rewiring work and the electrical permit, while TopVolk schedules them and finishes the walls."
 
 intro: |
   Chelan County PUD runs on Columbia River hydropower — some of the lowest electricity
@@ -10,9 +12,7 @@ intro: |
   a 60-amp circuit, and a 240V induction range all landed on the same service panel.
   That original equipment handled a 1940s kitchen and a few lamps. It does not handle
   modern electrification loads without tripping breakers at best, and creating arc-fault
-  hazards at worst. TopVolk Construction LLC handles remodel and renovation projects across the Seattle Metro and Eastern Washington. Vladislav Volkov
-  handles every project directly — homeowners talk to the person doing the work, not a
-  scheduler reading from a script.
+  hazards at worst. TopVolk Construction is a licensed and insured Washington general contractor and does not sell electrical work as a separate trade: in a remodel, the panel, circuit and wiring work and the electrical permit are handled by a licensed electrical subcontractor. TopVolk plans that work into the project, schedules the electrician and the inspections, and its crew patches the drywall and paints afterwards, so you have one contact for the whole project. You deal directly with the owner, Vladislav Volkov.
 
 localContext: |
   The older residential core in central Wenatchee — streets like Columbia, Methow, and
@@ -73,8 +73,7 @@ commonProblems:
       to the device normally. Expect $50–$120 per device location; a typical 1,800 sq ft
       rancher has 40–60 locations, putting full pigtailing at $3,000–$6,500. A City of
       Wenatchee building permit is required, and the rough-in inspection verifies
-      connector torque. TopVolk is a WA Licensed Contractor — permits are pulled in our
-      name and managed through final sign-off.
+      connector torque. The licensed electrical subcontractor pulls that permit, and TopVolk schedules the inspections as part of the remodel.
 
   - title: "EV Charger Circuits and What the 2023 NEC Actually Requires Here"
     description: |
@@ -107,17 +106,9 @@ commonProblems:
       NEC — that's a new GFCI outlet or a GFCI breaker on that circuit.
 
 faq:
-  - q: "How fast can you get to Wenatchee for electrical work?"
+  - q: "How does TopVolk handle the electrical part of a remodel in Wenatchee?"
     a: |
-      Wenatchee is roughly 2.5 hours from Seattle via US-2 through Stevens Pass — longer
-      in winter when mountain pass conditions slow things down. Vladislav schedules
-      Wenatchee and Chelan County consultations in clusters, typically 1–2 dedicated
-      east-side days per month, so response time is measured in days rather than hours.
-      The on-site estimate is free; permit applications and Chelan County PUD coordination
-      can happen remotely once the scope is confirmed. From first call to permit-ready
-      typically runs 2–4 weeks for electrical scope in Chelan County. Call (206) 591-1096
-      to get on the schedule — the sooner you're on the east-side list, the shorter the
-      wait.
+      TopVolk is a general contractor and does not do electrical work itself. A licensed electrical subcontractor does the panel, circuit and wiring work and handles the electrical permit. TopVolk plans that work into the remodel, schedules the electrician and the inspections around the Chelan County PUD service work, and its crew patches the drywall and paints afterwards. Wenatchee is roughly 2.5 hours from Seattle via US-2 through Stevens Pass, longer in winter when mountain pass conditions slow things down. From planning to permit-ready typically runs 2-4 weeks for electrical scope in Chelan County. The on-site estimate for the remodel is free: call (206) 591-1096 to plan it with Vladislav directly.
 
   - q: "What does a 200-amp service upgrade cost in Wenatchee?"
     a: |
@@ -127,10 +118,9 @@ faq:
       original meter base and weatherhead need replacement (add $400–$800), how far the
       panel sits from the meter, and whether detached structures like a garage or shop
       need reconnecting. That range includes the City of Wenatchee building permit and
-      final inspection. An on-site visit with Vladislav produces a line-item quote with
-      actual numbers — call (206) 591-1096 to schedule the free estimate.
+      final inspection. These are typical market ranges: the exact price comes from the licensed electrical subcontractor after a site visit, and TopVolk's on-site estimate for the remodel is free. Call (206) 591-1096 to schedule it.
 
-  - q: "Do I need a permit to upgrade my panel or rewire my Wenatchee home?"
+  - q: "Do I need a permit to upgrade my panel or rewire my Wenatchee home, and who pulls it?"
     a: |
       Yes, every time — no exceptions. Panel upgrades, service changes, and branch wiring
       work inside Wenatchee city limits require a permit from the City of Wenatchee
@@ -139,13 +129,12 @@ faq:
       review in 1–2 weeks, followed by a rough-in inspection before walls close, and a
       final inspection after all connections are made and covers are on. Chelan County PUD
       also requires its own service inspection before reconnecting power after a panel swap.
-      TopVolk is a WA Licensed Contractor — we pull permits in our name and manage the
-      process from submittal through final sign-off. You don't track down inspectors.
+      The licensed electrical subcontractor pulls the electrical permit, and TopVolk schedules the inspections into the remodel and keeps the project moving through final sign-off. You do not have to track down inspectors yourself.
 
-  - q: "Can you install an EV charger if my existing panel is already full?"
+  - q: "Can an EV charger be added if my existing panel is already full?"
     a: |
       Maybe — it depends on a load calculation per NEC Article 220, not just counting
-      breakers. Most homes don't run every circuit at peak simultaneously, so a 100-amp
+      breakers. The licensed electrical subcontractor runs that calculation. Most homes don't run every circuit at peak simultaneously, so a 100-amp
       panel might have real headroom for a 50-amp EV circuit once actual demand is
       calculated. If the math doesn't work, there are two paths: upgrade to 200A first,
       or install an Emporia Energy load management system that automatically dials back
@@ -154,24 +143,17 @@ faq:
       the permit drawings document the calculation and the chosen solution — nothing gets
       guessed or assumed on a live panel.
 
-  - q: "What warranty covers electrical work on my Wenatchee home?"
+  - q: "What warranty applies to electrical work in a Wenatchee remodel?"
     a: |
-      Labor carries a one-year warranty — any connection, termination, or fixture that
-      fails under normal use gets corrected at no charge. Square D QO breakers carry a
+      Your TopVolk remodel contract includes a written workmanship warranty. Square D QO breakers carry a
       lifetime manufacturer warranty on the breaker itself. AlumiConn connectors are
       rated for the building's lifespan when installed to manufacturer torque specs, which
       get verified at rough-in inspection. Southwire NM-B cable is rated for 60 years
       under NEC service conditions. The written contract specifies what's covered and for
-      how long. If TopVolk misses a deadline written into that contract, there's a
-      financial penalty on our end — that's in writing before work starts, not something
-      said verbally during the estimate.
+      how long. The contract also sets an agreed deadline, and TopVolk pays $100 for every day the work runs past it; that is in writing before work starts.
 
-  - q: "Do you cover East Wenatchee and other nearby communities?"
+  - q: "Does TopVolk take on remodels in East Wenatchee and other nearby communities?"
     a: |
-      East Wenatchee is in Douglas County technically, but it's on the same site visit —
-      same trip across the mountains. In Chelan County, TopVolk serves Cashmere, Leavenworth, and the Lake Chelan area, with panel upgrades, full rewires, and ADU electrical scopes handled by licensed electrical subcontractors.
+      East Wenatchee is technically in Douglas County, but it is the same trip across the mountains. In Chelan County, TopVolk plans remodels in Cashmere, Leavenworth and the Lake Chelan area, with any panel upgrade, rewire or ADU electrical work done by licensed electrical subcontractors.
       Smaller Valley communities are evaluated based on project size and trip timing.
-      Scheduling in this region runs on the east-side calendar — Vladislav batches
-      Wenatchee-area visits to make the drive worthwhile for both sides. Call (206) 591-1096
-      or request a free on-site consultation directly with Vladislav. No sales staff, no
-      intake form that goes to a call center.
+      Call (206) 591-1096 or request a free on-site estimate, and you deal directly with the owner, Vladislav.
