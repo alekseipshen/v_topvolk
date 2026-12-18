@@ -228,6 +228,15 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* ContractorsRanked badge: markup kept exactly as their code (Vlad,
+            2026-12-18). The free profile unpublishes if the badge is removed. */}
+        <div className="mt-8 flex justify-center">
+          <a href="https://www.contractorsranked.com/bathroom-remodelers/mercer-island-wa" target="_blank" rel="noopener">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="https://www.contractorsranked.com/badges/contractors-ranked-listed.svg" alt="Listed on ContractorsRanked" width="240" height="80" loading="lazy" style={{ border: 0, maxWidth: '100%', height: 'auto' }} />
+          </a>
+        </div>
+
         {/* Copyright */}
         <div className="mt-6 pt-6 text-sm text-center text-gray-500">
           <p>&copy; {new Date().getFullYear()} {BUSINESS_NAME}. All rights reserved.</p>
