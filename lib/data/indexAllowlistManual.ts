@@ -10,7 +10,19 @@
 // Evidence: Clients/TopVolk/Data/near-cities-removed-pages-2026-11-17.json
 // (Clients/TopVolk/Scripts/near-cities-removed-pages-2026-11-17.py).
 
+//
+// 2026-12-19, client request (Telegram 19.12: core Eastside cities had no bathroom
+// page while Wenatchee and Port Angeles did). Rewritten texts in content/cities with
+// 2025 Cost vs Value Seattle prices, city permit facts (MyBuildingPermit.com, city
+// electrical and plumbing permits; Redmond on its own portal) and Census ACS 2020-2024
+// housing age. Evidence: Clients/TopVolk/Data/missing-service-city-pages-2026-12-19.json.
+
 export const MANUAL_ALLOWED: string[] = [
+  '/services/bathroom-remodel/bellevue', // 0 mi, 2026-12-19
+  '/services/bathroom-remodel/kirkland', // 7.2 mi, 2026-12-19
+  '/services/bathroom-remodel/redmond', // 5.9 mi, 2026-12-19
+  '/services/kitchen-remodel/redmond', // 5.9 mi, 2026-12-19
+  '/services/kitchen-remodel/sammamish', // 5.5 mi, 2026-12-19
   '/services/adu-construction/monroe', // 19.8 mi
   '/services/adu-construction/tacoma', // 27.8 mi
   '/services/bathroom-remodel/kent', // 14.7 mi
