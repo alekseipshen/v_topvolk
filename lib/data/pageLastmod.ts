@@ -11,6 +11,7 @@ export const PAGE_LASTMOD: Record<string, string> = {
   '/blog/basement-egress-window-legal-bedroom-seattle': '2026-12-02',
   '/blog/basement-finishing-cost-seattle': '2026-12-02',
   '/blog/bathroom-remodel-cost-seattle': '2026-12-19',
+  '/blog/curbless-shower-seattle': '2026-12-19',
   '/blog/deck-cost-seattle': '2026-12-19',
   '/blog/garage-to-adu-conversion-eastside': '2026-11-24',
   '/blog/kitchen-remodel-cost-seattle': '2026-12-19',
