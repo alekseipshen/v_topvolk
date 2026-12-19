@@ -5,6 +5,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { geolocation } from '@vercel/edge';
+import { isServiceCityIndexable } from '@/lib/data/indexAllowlist';
 
 export const config = {
   matcher: [
@@ -184,6 +185,17 @@ export function middleware(request: NextRequest) {
 
   // If NOT ad traffic → pass through
   if (utmSource !== 'google' || utmMedium !== 'cpc') {
+    // Removed service x city pages (outside the index allowlist, the same gate
+    // app/services/[service]/[city]/page.tsx uses for notFound()) answer 410 Gone
+    // instead of 404, so crawlers drop them faster (SEO relay 2026-12-19).
+    // Ad traffic is excluded: it is rewritten to the visitor's city below.
+    const removedMatch = pathname.match(/^\/services\/([^\/]+)\/([^\/]+)\/?$/);
+    if (removedMatch && !isServiceCityIndexable(removedMatch[1], removedMatch[2])) {
+      return new NextResponse('Gone', {
+        status: 410,
+        headers: { 'content-type': 'text/plain; charset=utf-8', 'x-robots-tag': 'noindex' },
+      });
+    }
     return NextResponse.next();
   }
 

@@ -38,6 +38,12 @@ const EMAIL_PATTERNS: RegExp[] = [
   /@(gogatherup|probidsinc|draftrise|tokenb[a-z]*)\.com$/i,
 ];
 
+// Construction-estimating / bid vendors (TopVolk, Dec 2026). Their form message is only
+// the "Service: X" default, so the address is the signal: highqestimation.com,
+// pureestimating.john@gmail.com, probidsinc.com, draftrise.com. Tokens are long enough
+// to miss ordinary names (bidwell@, takeo@ pass).
+const VENDOR_EMAIL = /(estimat|take-?offs?|probid|bids?(inc|llc)|bidservices?|draftrise)/i;
+
 // Phone numbers that repeat across the spam series. Digits only.
 const PHONES = new Set(["6074639525", "3159368044", "9177687952", "3057207894"]);
 
@@ -55,6 +61,8 @@ export function checkLeadSpam(lead: LeadInput): SpamVerdict {
   for (const re of EMAIL_PATTERNS) {
     if (re.test(email)) { score += 3; reasons.push(`email pattern: ${re.source}`); }
   }
+  const vendor = email.match(VENDOR_EMAIL);
+  if (vendor) { score += 3; reasons.push(`vendor email: ${vendor[0].toLowerCase()}`); }
   if (PHONES.has(digits(lead.phone))) { score += 3; reasons.push("repeat spam phone"); }
 
   // A sentence in the name field (Pure Estimating, "your reviews say..." spam).
