@@ -23,32 +23,13 @@ const SITE_URL = 'https://www.topvolk.org';
  * drift apart.
  */
 
-// Services with a published cost guide: the cost answer states the numbers on the
-// page itself, so an AI agent that opens only this page gets a price, not a link.
-// Ranges repeat the "Quick Answer" of each guide; Cost vs Value figures were checked
-// against jlconline.com/cost-vs-value/2025/pacific/seattle-wa on 2026-12-24.
-// Market ranges, never presented as a TopVolk quote. Change the guide and this together.
-const COST_GUIDES: Record<string, { href: string; prices: string }> = {
-  'kitchen-remodel': {
-    href: '/blog/kitchen-remodel-cost-seattle',
-    prices:
-      'In the Seattle area a same-layout kitchen update typically costs $30,000 to $50,000, a major remodel with a new layout $60,000 to $100,000, and a high-end custom kitchen $100,000 to $250,000 or more. For comparison, the 2025 Cost vs Value Report for Seattle puts a minor kitchen remodel at $32,271 and a midrange major kitchen remodel at $95,542.',
-  },
-  'bathroom-remodel': {
-    href: '/blog/bathroom-remodel-cost-seattle',
-    prices:
-      'In the Seattle area a small bathroom refresh typically costs $10,000 to $18,000, a mid-range remodel $20,000 to $35,000, a master bath $35,000 to $55,000, and $50,000 or more once the layout changes. For comparison, the 2025 Cost vs Value Report for Seattle puts a midrange bath remodel at $36,146.',
-  },
-  'deck-installation': {
-    href: '/blog/deck-cost-seattle',
-    prices:
-      'In the Seattle area a finished 300 sq ft deck with footings, a railing and stairs typically costs $11,000 to $24,000 in pressure-treated lumber, $13,000 to $27,000 in cedar and $16,000 to $35,000 in mid-range composite. For comparison, the 2025 Cost vs Value Report for Seattle puts a wood deck addition at $20,294 and a composite one at $28,639.',
-  },
-  'basement-finishing': {
-    href: '/blog/basement-finishing-cost-seattle',
-    prices:
-      'The 2025 Cost vs Value Report for Seattle puts a basement remodel at $68,358. A simple finish in an already dry basement, with no plumbing or waterproofing, costs less; a bathroom, egress windows and waterproofing raise the price.',
-  },
+// Services with a published cost guide — the cost answer links to real numbers
+// instead of deflecting to a phone call.
+const COST_GUIDES: Record<string, string> = {
+  'kitchen-remodel': '/blog/kitchen-remodel-cost-seattle',
+  'bathroom-remodel': '/blog/bathroom-remodel-cost-seattle',
+  'deck-installation': '/blog/deck-cost-seattle',
+  'basement-finishing': '/blog/basement-finishing-cost-seattle',
 };
 
 interface ServiceLike {
@@ -62,7 +43,7 @@ export function buildServiceFaqs(service: ServiceLike): FaqItem[] {
   const guide = COST_GUIDES[service.slug];
 
   const costAnswer = guide
-    ? `${guide.prices} These are market ranges, not a quote: your price depends on scope, materials and the condition of the existing space, and is set after an on-site visit and a signed scope-of-work agreement. Full Seattle cost breakdown: ${SITE_URL}${guide.href}. Call ${PHONE_DISPLAY} for a free estimate.`
+    ? `${service.name} costs depend on scope, materials and the condition of the existing space. We publish a detailed Seattle cost breakdown at ${SITE_URL}${guide}. Every estimate through this website is preliminary — final pricing is set after an in-person consultation, site assessment and a signed scope-of-work agreement. Call ${PHONE_DISPLAY} for a free estimate.`
     : `${service.name} costs depend on scope, materials and site conditions. ${BUSINESS_NAME} provides free, detailed estimates with transparent pricing and no hidden fees. Estimates given through this website are preliminary; final pricing is set after an in-person consultation, site assessment and a signed scope-of-work agreement. Call ${PHONE_DISPLAY} for a quote.`;
 
   const faqs: FaqItem[] = [
